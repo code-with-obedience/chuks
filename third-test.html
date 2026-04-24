@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Circle Draw Animation</title>
+
+<style>
+/* =========================
+   BASIC PAGE SETUP
+========================= */
+body {
+  height: 200vh; /* just to allow scrolling */
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================
+   SECTION (TARGET AREA)
+========================= */
+.section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden; /* hides extra parts of big circle */
+}
+
+/* =========================
+   TEXT CONTENT
+========================= */
+.content {
+  position: relative;
+  z-index: 2; /* keeps text above the circle */
+  text-align: center;
+  max-width: 500px;
+}
+
+/* =========================
+   SVG CONTAINER
+========================= */
+.svg-wrap {
+  position: absolute;
+  bottom: -300px; /* push circle down so only top arc shows */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 1200px;
+  z-index: 1;
+}
+
+/* =========================
+   CIRCLE PATH STYLE
+========================= */
+circle {
+  fill: none;
+  stroke: black;
+  stroke-width: 2;
+
+  /* THIS IS THE MAGIC */
+  stroke-dasharray: 3000;  /* full length of circle */
+  stroke-dashoffset: 3000; /* completely hidden at start */
+
+  transition: stroke-dashoffset 2s ease; /* drawing animation */
+}
+
+/* =========================
+   WHEN ACTIVE (DRAW LINE)
+========================= */
+.svg-wrap.active circle {
+  stroke-dashoffset: 0; /* reveals the circle */
+}
+</style>
+
+</head>
+<body>
+
+<!-- SCROLL DOWN TO THIS SECTION -->
+<div class="section" id="target">
+
+  <!-- TEXT -->
+  <div class="content">
+    <h2>“This is a premium experience…”</h2>
+    <p>— Someone Important</p>
+  </div>
+
+  <!-- BIG SVG CIRCLE -->
+  <div class="svg-wrap" id="circleWrap">
+    <svg viewBox="0 0 1000 1000">
+      <!-- 
+        cx, cy = center
+        r = radius
+      -->
+      <circle cx="500" cy="500" r="450" />
+    </svg>
+  </div>
+
+</div>
+
+<script>
+/* =========================
+   INTERSECTION OBSERVER
+   (detect when section is visible)
+========================= */
+
+const target = document.getElementById("target");
+const circleWrap = document.getElementById("circleWrap");
+
+/*
+  Create observer:
+  It watches when the section enters the viewport
+*/
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      // When section appears → start animation
+      circleWrap.classList.add("active");
+
+      // Optional: stop observing after first trigger
+      observer.unobserve(target);
+    }
+
+  });
+}, {
+  threshold: 0.5 // trigger when 50% of section is visible
+});
+
+/* Start observing */
+observer.observe(target);
+
+</script>
+
+</body>
+</html>

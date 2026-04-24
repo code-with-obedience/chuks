@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envision The Future</title>
+    <link rel="stylesheet" href="bolt.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <div class="left-sidebar">
+            <div class="scroll-text">Scroll down</div>
+        </div>
+
+        <!-- Main Hero Section -->
+        <main class="hero-section">
+            <!-- Geometric Background -->
+            <div class="geometric-bg">
+                <svg viewBox="0 0 1440 720" class="svg-bg">
+                    <defs>
+                        <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1a1a1a" />
+                            <stop offset="100%" stop-color="#0a0a0a" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Top right black corner -->
+                    <polygon points="800,0 1440,0 1440,200 900,150" fill="#1a1a1a" />
+
+                    <!-- Bottom right geometric shape -->
+                    <polygon points="900,400 1440,300 1440,720 800,720" fill="#1a1a1a" />
+
+                    <!-- Curved lines in dark area -->
+                    <path d="M 1000 100 Q 1100 150 1200 100" stroke="#333" stroke-width="2" fill="none" opacity="0.5" />
+                    <path d="M 1050 200 Q 1150 280 1250 200" stroke="#333" stroke-width="2" fill="none" opacity="0.4" />
+                    <path d="M 900 450 Q 1000 500 1100 450" stroke="#333" stroke-width="2" fill="none" opacity="0.4" />
+                    <path d="M 950 550 Q 1050 620 1150 550" stroke="#333" stroke-width="2" fill="none" opacity="0.3" />
+                </svg>
+            </div>
+
+            <!-- Content Container -->
+            <div class="hero-content">
+                <!-- Left Content -->
+                <div class="hero-left">
+                    <h1 class="hero-title">ENVISION<br>THE FUTURE</h1>
+                    <button class="explore-btn">EXPLORE</button>
+                </div>
+
+                <!-- Right Image -->
+                <div class="hero-right">
+                    <div class="image-frame">
+                        <img src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Person with VR headset" class="hero-image">
+                    </div>
+
+                    <!-- Carousel Dots -->
+                    <div class="carousel-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar Navigation -->
+        <nav class="right-sidebar">
+            <a href="#" class="nav-icon" title="Design">💻</a>
+            <a href="#" class="nav-icon" title="Creative">🎨</a>
+            <a href="#" class="nav-icon" title="Connect">🔗</a>
+            <a href="#" class="nav-icon" title="Analytics">📊</a>
+            <a href="#" class="nav-icon" title="Ideas">💡</a>
+            <a href="#" class="nav-icon" title="Shop">🛒</a>
+            <a href="#" class="nav-icon highlight" title="Signal">🔴</a>
+            <a href="#" class="nav-icon" title="More">➕</a>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

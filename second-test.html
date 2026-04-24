@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slider with Dots</title>
+
+<style>
+/* LAYOUT */
+body {
+  font-family: Arial, sans-serif;
+}
+
+.sectionsss {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 50px auto;
+}
+
+/* LEFT (STATIC CIRCLE) */
+.circlesss {
+  width: 200px;
+  height: 200px;
+  border: 1px solid #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+/* RIGHT SLIDER */
+.slidersss {
+  overflow: hidden;
+  width: 500px;
+}
+
+.slidessss {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slidesss {
+  min-width: 100%;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* DOTS */
+.dotssss {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dotsss {
+  width: 8px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+  opacity: 0.3;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dotsss.active {
+  opacity: 1;
+  transform: scale(1.5);
+}
+</style>
+
+</head>
+<body>
+
+<div class="sectionsss">
+
+  <!-- LEFT (UNCHANGED) -->
+  <div class="leftsss">
+    <div class="circlesss">“</div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="rightsss">
+    <div class="slidersss">
+      <div class="slidessss">
+
+        <div class="slidesss">
+          <h2>Aliquam lorem ante, dapibus in viverra quis feugiat.</h2>
+          <p>David Jonson</p>
+        </div>
+
+        <div class="slidesss">
+          <h2>Phasellus viverra nulla ut metus varius laoreet.</h2>
+          <p>Sarah Mike</p>
+        </div>
+
+        <div class="slidesss">
+          <h2>Quisque rutrum aenean imperdiet etiam ultricies.</h2>
+          <p>John Smith</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DOTS -->
+    <div class="dotssss"></div>
+  </div>
+
+</div>
+
+<script>
+  
+const slidessss = document.querySelector(".slidessss");
+const slidesss = document.querySelectorAll(".slidesss");
+const dotssssContainer = document.querySelector(".dotssss");
+
+let index = 0;
+let interval;
+
+// CREATE DOTS
+slidesss.forEach((_, i) => {
+  const dotsss = document.createElement("div");
+  dotsss.classList.add("dotsss");
+
+  if (i === 0) dotsss.classList.add("active");
+
+  dotsss.addEventListener("click", () => {
+    index = i;
+    updateSlider();
+    resetAutoSlide();
+  });
+
+  dotssssContainer.appendChild(dotsss);
+});
+
+const dotssss = document.querySelectorAll(".dotsss");
+
+// UPDATE SLIDER
+function updateSlider() {
+  slidessss.style.transform = `translateX(-${index * 100}%)`;
+
+  dotssss.forEach(dotsss => dotsss.classList.remove("active"));
+  dotssss[index].classList.add("active");
+}
+
+// AUTO SLIDE
+function startAutoSlide() {
+  interval = setInterval(() => {
+    index = (index + 1) % slidesss.length;
+    updateSlider();
+  }, 2000);
+}
+
+function resetAutoSlide() {
+  clearInterval(interval);
+  startAutoSlide();
+}
+
+// INIT
+startAutoSlide();
+</script>
+
+</body>
+</html>
